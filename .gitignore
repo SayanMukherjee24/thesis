@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+venv_backup/
+env/
+ENV/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Data & Large Archives
+data/
+*.tgz
+*.zip
+*.tar.gz
+
+# Student Reports & Reference PDFs (Should not be in the codebase)
+*.pdf
+Codes - KRISHANU MISHRA/
+krishanu_analysis.md.resolved
+git_setup.sh
+thesis_plan.tex
+thesis_research_report.tex

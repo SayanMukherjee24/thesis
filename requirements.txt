@@ -1,0 +1,84 @@
+# ============================================================
+# M.Tech Thesis: Multi-Modal Fusion for Clinical Diagnosis
+# Full Requirements
+# ============================================================
+
+# --- Core ML & Deep Learning ---
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
+lightning>=2.2.0
+
+# --- Transformers & NLP ---
+transformers>=4.40.0
+tokenizers>=0.19.0
+datasets>=2.19.0
+peft>=0.10.0            # LoRA, prefix-tuning, adapters
+accelerate>=0.29.0
+sentence-transformers>=2.7.0
+evaluate>=0.4.0
+
+# --- Medical NLP ---
+scispacy>=0.5.4
+# en_core_sci_sm  # install via: python -m spacy download en_core_sci_sm
+
+# --- Vision ---
+timm>=1.0.3             # EfficientViT, TinyViT, etc.
+einops>=0.7.0
+Pillow>=10.3.0
+opencv-python>=4.9.0
+albumentations>=1.4.0   # medical image augmentation
+
+# --- RAG & Vector Store ---
+langchain>=0.2.0
+langchain-community>=0.2.0
+faiss-cpu>=1.8.0        # use faiss-gpu if CUDA available
+chromadb>=0.5.0
+
+# --- Interpretability ---
+captum>=0.7.0           # Integrated Gradients, SHAP
+shap>=0.45.0
+grad-cam>=1.5.0         # GradCAM++
+
+# --- Graph Neural Networks ---
+torch-geometric>=2.5.0
+
+# --- Quantization & Compression ---
+bitsandbytes>=0.43.0
+optimum>=1.19.0
+onnx>=1.16.0
+onnxruntime>=1.18.0
+
+# --- Evaluation Metrics ---
+rouge-score>=0.1.2
+nltk>=3.8.1
+pycocoevalcap>=1.2       # BLEU, METEOR, CIDEr
+bert-score>=0.3.13
+scikit-learn>=1.4.0
+scipy>=1.13.0
+
+# --- Data & Preprocessing ---
+pandas>=2.2.0
+numpy>=1.26.0
+pydicom>=2.4.0          # DICOM medical image format
+SimpleITK>=2.3.1        # MRI/CT preprocessing
+nibabel>=5.2.0          # NIfTI format (MRI)
+
+# --- Experiment Tracking ---
+wandb>=0.17.0
+tensorboard>=2.17.0
+
+# --- Notebooks & Visualization ---
+jupyter>=1.0.0
+ipywidgets>=8.1.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.22.0
+
+# --- Utilities ---
+tqdm>=4.66.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+click>=8.1.7
+rich>=13.7.0            # beautiful CLI output
+loguru>=0.7.2
