@@ -1,0 +1,129 @@
+<html><head><style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+.report-section { margin: 20px 0; padding: 15px; border-left: 4px solid #4CAF50; background: #f9f9f9; }
+.disease-label { font-weight: bold; color: #1a73e8; margin-bottom: 10px; }
+.prob { color: #555; font-size: 0.9em; }
+mark.pos { background-color: rgba(0,200,0,0.3); border-radius: 3px; }
+mark.neg { background-color: rgba(200,0,0,0.2); border-radius: 3px; }
+</style></head><body>
+<h2>🏥 Clinical Interpretability Report</h2>
+<p><b>Input text:</b> FINDINGS: The lungs are clear bilaterally. There is no focal consolidation, pleural effusion, or pneumothorax. The cardiomediastinal silhouette is enlarged, suggesting cardiomegaly. IMPRESSION: Mild c...</p><hr>
+<div class="report-section">
+<div class="disease-label">🔍 Cardiomegaly</div>
+<div class="prob">Probability: 45.2%</div><p>
+<mark class="neg" title="-0.739">findings </mark>
+<mark class="pos" title="0.175">: </mark>
+the lungs 
+<mark class="pos" title="0.333">are </mark>
+clear bilaterally. there is no focal consolidation, pleural effusion, or pneumothorax. <mark class="neg" title="-0.163">the </mark> the cardiomediastinal silhouette is enlarged, suggesting cardiomegaly. impression: mild cardiomegaly.no acute pulmonary disease. 
+p 
+le 
+ural 
+e 
+ff 
+usion 
+, 
+or 
+p 
+ne 
+um 
+oth 
+orax 
+. 
+<mark class="neg" title="-0.163">the </mark>
+card 
+io 
+media 
+st 
+inal 
+silhouette 
+is 
+enlarged 
+, 
+suggesting 
+card 
+io 
+me 
+gal 
+y 
+<mark class="neg" title="-0.269">. </mark>
+<mark class="neg" title="-0.238">impression </mark>
+: 
+mild 
+card 
+io 
+<mark class="pos" title="0.153">me </mark>
+gal 
+y 
+<mark class="pos" title="0.312">. </mark>
+no 
+<mark class="neg" title="-0.202">acute </mark>
+pulmonary 
+<mark class="pos" title="0.235">disease </mark>
+<mark class="neg" title="-0.170">. </mark>
+</p></div>
+<div class="report-section">
+<div class="disease-label">🔍 Pneumonia</div>
+<div class="prob">Probability: 50.2%</div><p>
+<mark class="neg" title="-1.000">findings </mark>
+<mark class="pos" title="0.192">: </mark>
+<mark class="neg" title="-0.165">the </mark>
+lungs 
+are 
+clear 
+bilateral 
+ly 
+. 
+<mark class="neg" title="-0.245">there </mark>
+is 
+no 
+focal 
+consolidation 
+, 
+p 
+le 
+ural 
+e 
+ff 
+usion 
+, 
+or 
+p 
+ne 
+um 
+oth 
+orax 
+. 
+the 
+card 
+io 
+media 
+st 
+inal 
+silhouette 
+is 
+enlarged 
+, 
+suggesting 
+card 
+io 
+me 
+gal 
+y 
+. 
+impression 
+: 
+mild 
+card 
+io 
+me 
+gal 
+<mark class="neg" title="-0.166">y </mark>
+. 
+no 
+acute 
+pulmonary 
+disease 
+. 
+</p></div>
+</body></html>
