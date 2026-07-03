@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Clinical Diagnosis Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--accent-blue);
+        }
+        
+        .header p {
+            margin: 5px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 20px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Input Section */
+        .mock-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #1e293b, #334155);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 2px dashed #475569;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-image::after {
+            content: "Chest X-Ray (Simulated)";
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .heatmap-overlay {
+            position: absolute;
+            top: 40%;
+            left: 30%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(239,68,68,0.6) 0%, rgba(239,68,68,0) 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .text-input {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* Agent Debate Section */
+        .terminal {
+            flex: 1;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .log-entry {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .log-entry.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .agent-vision { color: var(--accent-blue); }
+        .agent-text { color: var(--accent-green); }
+        .agent-gnn { color: var(--accent-purple); }
+        .agent-system { color: var(--text-muted); }
+
+        /* Output Section */
+        .result-box {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: var(--accent-red);
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            margin-top: auto;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+        
+        .btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .highlight-word {
+            background-color: rgba(239, 68, 68, 0.3);
+            border-bottom: 2px solid var(--accent-red);
+            padding: 0 2px;
+            border-radius: 2px;
+            transition: background-color 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Multi-Agent Cross-Modal Fusion Engine</h1>
+        <p>Thesis Demonstration: Hybrid CNN-Mamba & GNN Debate Architecture</p>
+    </div>
+
+    <div class="dashboard">
+        <!-- Panel 1: Inputs -->
+        <div class="panel">
+            <h2>1. Patient Data Ingestion</h2>
+            <div class="mock-image" id="cxr-container">
+                <div class="heatmap-overlay" id="heatmap"></div>
+            </div>
+            <div class="text-input" id="report-text">
+                <strong>Clinical Notes:</strong> Patient is a 65-year-old male presenting with shortness of breath and chronic cough. Vitals are stable. Suspicion of <span id="target-word">consolidation</span> in the lower right lobe.
+            </div>
+        </div>
+
+        <!-- Panel 2: Agent Debate (LangGraph + GNN) -->
+        <div class="panel">
+            <h2>2. GNN-Based Agent Debate</h2>
+            <div class="terminal" id="terminal">
+                <div class="log-entry visible agent-system">[SYSTEM] Waiting for execution command...</div>
+            </div>
+            <button class="btn" id="run-btn" onclick="runSimulation()">Execute Inference Pipeline</button>
+        </div>
+
+        <!-- Panel 3: Explainable Output -->
+        <div class="panel">
+            <h2>3. Interpretable Output</h2>
+            <div class="result-box" id="final-result">
+                <h3 style="margin-top:0; color: var(--accent-red);">Diagnosis: Pneumonia (Consolidation)</h3>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
+                    <span>GNN Final Confidence</span>
+                    <span id="conf-text">0%</span>
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="conf-fill"></div>
+                </div>
+                
+                <h4 style="margin: 15px 0 5px 0; font-size: 13px; color: var(--text-muted);">Interpretability Metrics</h4>
+                <div style="font-size: 12px; line-height: 1.5; color: #cbd5e1;">
+                    <div style="margin-bottom: 5px;"><strong>Vision Mamba (GradCAM++):</strong> High activation localized to lower right quadrant.</div>
+                    <div><strong>Text Agent (Integrated Gradients):</strong> Maximum token attribution on word "consolidation".</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logs = [
+            { class: 'agent-system', text: '[SYSTEM] Initializing Hybrid CNN-Mamba Encoders...' },
+            { class: 'agent-vision', text: '[VISION AGENT] Processing CXR via Vision Mamba (Vim)...' },
+            { class: 'agent-vision', text: '[VISION AGENT] Extracted 512-d latent vector. Detected opacity pattern. Confidence: 82%' },
+            { class: 'agent-text', text: '[TEXT AGENT] Processing EHR notes via LoRA-adapted ClinicalBERT...' },
+            { class: 'agent-text', text: '[TEXT AGENT] Extracted 512-d latent vector. Keyword match: "shortness of breath". Confidence: 65%' },
+            { class: 'agent-gnn', text: '[ORCHESTRATOR] Conflict detected (82% vs 65%). Initiating GNN Debate...' },
+            { class: 'agent-gnn', text: '[ORCHESTRATOR] Applying Hierarchical Cross-Attention Bridge (HCAB)...' },
+            { class: 'agent-gnn', text: '[ORCHESTRATOR] Cross-Attention successful: Visual opacity strongly aligns with text token "consolidation".' },
+            { class: 'agent-system', text: '[SYSTEM] Generating GradCAM++ and Integrated Gradients heatmaps...' },
+            { class: 'agent-gnn', text: '[ORCHESTRATOR] Consensus Reached. Finalizing diagnostic report.' }
+        ];
+
+        async function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function runSimulation() {
+            const btn = document.getElementById('run-btn');
+            const terminal = document.getElementById('terminal');
+            
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            terminal.innerHTML = '';
+
+            // Run through logs
+            for (let i = 0; i < logs.length; i++) {
+                const div = document.createElement('div');
+                div.className = `log-entry ${logs[i].class}`;
+                div.innerText = logs[i].text;
+                terminal.appendChild(div);
+                
+                // Trigger reflow to ensure animation plays
+                void div.offsetWidth;
+                div.classList.add('visible');
+                
+                terminal.scrollTop = terminal.scrollHeight;
+                
+                // Variable delay to make it look like real processing
+                let delay = 600;
+                if (i === 2 || i === 4) delay = 1200; // Model inference takes longer
+                if (i === 7) delay = 1500; // Cross attention takes longer
+                
+                await sleep(delay);
+
+                // Trigger UI updates based on the logs
+                if (i === 7) {
+                    document.getElementById('heatmap').style.opacity = '1';
+                    document.getElementById('target-word').className = 'highlight-word';
+                }
+            }
+
+            // Show final result
+            document.getElementById('final-result').style.opacity = '1';
+            
+            // Animate confidence bar
+            await sleep(100);
+            document.getElementById('conf-fill').style.width = '89%';
+            
+            // Animate number
+            let current = 0;
+            const target = 89;
+            const textElement = document.getElementById('conf-text');
+            const interval = setInterval(() => {
+                if (current >= target) {
+                    clearInterval(interval);
+                    btn.innerText = "Simulation Complete";
+                } else {
+                    current++;
+                    textElement.innerText = current + '%';
+                }
+            }, 15);
+        }
+    </script>
+</body>
+</html>
